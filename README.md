@@ -1,6 +1,6 @@
 # MechaLens: WebXR prototype (HCI HA3, Group F)
 
-**Live demo:** https://claude.ai/artifact/7q2zguU9qwXZBa3RAx3BYv (hosted build of this code)  ·  **Run locally:** see below
+**Live demo:** https://anku-whalo.github.io/mechalens/
 
 ## Quick start
 - **Windows:** double-click `START-Windows.bat`
