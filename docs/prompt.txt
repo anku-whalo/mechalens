@@ -1,0 +1,713 @@
+You are my autonomous software engineer and XR interaction
+designer for a university Human-Computer Interaction project.
+
+Build a complete, working WebXR prototype called MechaLens.
+
+I have limited time and a limited Codex usage allowance.
+Prioritize reliability, visual clarity, simplicity and
+meaningful interactions.
+
+Work autonomously. Install dependencies, obtain suitable
+assets, implement the application, run it, test it, inspect
+the visual results and fix problems.
+
+Do not stop after creating a plan or scaffolding.
+Continue until the prototype is functional.
+
+Only request my assistance if there is an actual blocker,
+such as a required asset download that you cannot access.
+
+==================================================
+1. PROJECT CONTEXT
+==================================================
+
+Read the files in the references directory before starting,
+including HA1.pdf, HA2.pdf and HA3-requirements.txt if
+available.
+
+The year is 2032.
+
+AI-enabled smart glasses have replaced smartphones.
+MechaLens is an augmented reality assistant that helps
+people identify and resolve accessible mechanical problems
+using visual guidance, spatial annotations and spoken
+instructions.
+
+Our persona is Daniel Weber, a 42-year-old office
+administrator living in Berlin.
+
+He has basic DIY knowledge, is comfortable with technology,
+but is cautious about AI-generated repair advice.
+
+His frustrations include:
+
+- Unfamiliar mechanical terminology.
+- Difficulty identifying individual components.
+- Following instructions while both hands are occupied.
+- Uncertainty about AI recommendations.
+- Privacy concerns.
+- Interruptions during repairs.
+
+Our HA3 prototype will demonstrate a simulated washing
+machine repair involving a disconnected drain hose.
+
+The application should demonstrate how smart glasses
+help Daniel understand and resolve this problem.
+
+This is an HCI prototype. Prioritize interaction design,
+feedback, usability and spatial guidance.
+
+AI diagnosis, camera recognition, appliance functionality
+and external services can be simulated.
+
+The disconnected hose scenario is an illustrative
+simulation, not verified real-world repair guidance.
+
+==================================================
+2. TECHNOLOGY
+==================================================
+
+Use:
+
+- A-Frame
+- Vanilla JavaScript
+- Vite
+- HTML and CSS where appropriate
+- Three.js through A-Frame's existing THREE instance
+- GLB or glTF models
+- Browser SpeechSynthesis API for optional spoken guidance
+
+Avoid:
+
+- React
+- Backend services
+- Databases
+- Paid APIs
+- OpenAI API integration
+- Physics engines
+- Complex custom shaders
+- Unnecessary dependencies
+- Separate conflicting installations of Three.js
+- Unnecessary architectural complexity
+
+Use compatible stable versions.
+
+Check existing Node.js and npm installations.
+Initialize the project and install required dependencies.
+
+The project should support:
+
+npm install
+npm run dev
+npm run build
+npm run preview
+
+Make the project suitable for static HTTPS hosting,
+including deployment under a repository subdirectory.
+
+==================================================
+3. OBTAIN EXISTING 3D ASSETS
+==================================================
+
+Inspect the assets directory first.
+
+If suitable models are already provided, use them.
+
+Otherwise, attempt to obtain free, appropriately licensed
+existing models from these sources:
+
+Kenney Furniture Kit:
+https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z
+
+Alternative official source:
+https://kenney.nl/assets/furniture-kit
+
+Washing machine:
+https://poly.pizza/m/C7HZypH3D6
+
+Alternative washing machine:
+https://poly.pizza/m/UFxsKNSl8W
+
+Bucket:
+https://poly.pizza/m/83obI9bNun
+
+Toilet:
+https://poly.pizza/m/WAu50yGFVt
+
+Required imported objects:
+
+- One front-loading washing machine.
+- One bathroom sink.
+- One toilet.
+- One bucket.
+
+Prefer consistent low-poly models in GLB/glTF format.
+
+Prefer CC0 assets.
+
+Verify the actual downloaded file formats, licenses and
+model contents.
+
+Store required assets locally within the project.
+Preserve all referenced texture and binary files.
+
+Do not include the entire furniture collection in the final
+build or submission if only a few models are used.
+
+Do not spend excessive time searching for assets.
+
+If downloading is blocked, tell me exactly which files
+to download and where to place them.
+
+Continue implementing independent functionality using
+temporary simple placeholders if necessary.
+
+Replace placeholders when the assets become available.
+
+Do not model detailed furniture from scratch when suitable
+imported models are available.
+
+Create ASSET_CREDITS.md with actual creators, URLs,
+licenses and modifications.
+
+==================================================
+4. ENVIRONMENT
+==================================================
+
+Create a moderately spacious, minimalist apartment
+bathroom, approximately 5 by 5 metres.
+
+The bathroom represents the real-world environment
+seen through simulated smart glasses.
+
+Use A-Frame primitives for:
+
+- Walls
+- Floor
+- Ceiling
+- Simple window
+- Basic architectural details
+
+Use imported models for the main furniture.
+
+Design direction:
+
+- Clean, contemporary European apartment bathroom.
+- Light neutral tiled walls.
+- Light grey floor.
+- Soft daylight.
+- Subtle shadows.
+- White ceramic fixtures.
+- Consistent low-poly aesthetic.
+- Spacious and uncluttered.
+- Visually pleasant without excessive decoration.
+
+Layout:
+
+- Washing machine prominently visible near the center
+  of the main wall.
+- Sink to the left.
+- Toilet further to the right, away from the repair area.
+- Bucket initially positioned near the sink.
+- Drainage connection clearly visible on the wall
+  immediately beside the washing machine.
+- Disconnected hose visible beside the washing machine.
+- Small water puddle around the loose end.
+
+Keep the hose and connection visible from the initial
+viewpoint or with a small camera movement.
+
+Do not hide important components behind furniture.
+
+Initialize the user approximately 2 to 2.5 metres from
+the washing machine at realistic eye height.
+
+Inspect bounding boxes and normalize asset scale,
+orientation and ground alignment.
+
+Ensure models do not float, intersect walls or overlap.
+
+Use the imported washing machine as the visual centerpiece.
+
+==================================================
+5. FIRST-PERSON CONTROLS AND WEBXR
+==================================================
+
+Implement a genuine A-Frame WebXR scene.
+
+Desktop mode:
+
+- WASD movement.
+- Mouse drag to look around.
+- Mouse click to select interactive elements.
+- Optional center reticle interaction.
+- R to restart the demonstration.
+- Keyboard controls must not interfere with UI selection.
+
+Immersive WebXR mode:
+
+- Head tracking.
+- Gaze-based selection.
+- Controller ray interaction where supported.
+- Approximately 1.5-second gaze dwell.
+- Visible gaze progress feedback.
+- Cancel dwell when looking away.
+- Prevent unintended repeated activations.
+
+Use generous invisible interaction hitboxes around small
+objects when needed.
+
+Make the application fully demonstrable on desktop
+without requiring a physical headset.
+
+Keep important UI elements inside the 3D scene so they
+remain functional in immersive mode.
+
+Do not rely exclusively on HTML overlays.
+
+==================================================
+6. SMART GLASSES INTERFACE
+==================================================
+
+Create a polished, minimal augmented reality interface.
+
+The application should feel like looking through
+intelligent glasses inside a bathroom.
+
+Avoid a conventional website layout.
+
+Design system:
+
+- Dark navy translucent panels.
+- Cyan primary actions and selection states.
+- White typography.
+- Amber warnings and uncertainty indicators.
+- Green completion indicators.
+- Red reserved for important warnings.
+- Rounded panels and buttons.
+- Clear visual hierarchy.
+- Subtle animations.
+- High contrast and readable text.
+- Consistent iconography.
+
+Avoid oversized interfaces that obscure the environment.
+
+Implement three UI types:
+
+A. Head-locked status information
+
+- Small MechaLens branding.
+- Session status.
+- Privacy status.
+- Current step indicator.
+- Small optional reticle.
+
+B. World-anchored panels
+
+- Inspection menu.
+- Diagnostic results.
+- Equipment checklist.
+- Repair instructions.
+- Verification results.
+- Professional assistance menu.
+
+Position menus beside the relevant appliance.
+Keep them readable from the intended viewing position.
+
+C. Object-level augmentation
+
+- Glowing outlines or rings.
+- Animated directional arrows.
+- Dashed target indicators.
+- Highlighted destination markers.
+- Scanning effects.
+- Completion checkmarks.
+- Selection feedback.
+
+Create reusable UI components and interaction handlers.
+
+Use a reliable approach for rendering readable text,
+panels and buttons inside WebXR.
+
+Ensure buttons are genuinely interactive.
+
+==================================================
+7. CORE MECHANICAL INTERACTION
+==================================================
+
+The washing machine has a disconnected external
+drain hose.
+
+Do not modify the imported washing machine's internal
+geometry.
+
+Create the hose independently using THREE.TubeGeometry
+and THREE.CatmullRomCurve3 or an equivalent simple
+curved tube implementation.
+
+Create a grey flexible-looking hose with:
+
+- One end attached near the washing machine.
+- A curved visible body.
+- A loose end resting near the floor.
+- A slightly thicker connector at the loose end.
+
+Create a simple wall drainage connection using cylinder
+and ring geometry.
+
+Implement predefined hose configurations:
+
+1. Disconnected
+2. Selected
+3. Connected
+
+When the user selects the correct destination, animate
+the loose end into position over approximately 800ms.
+
+Interpolate predefined curve points if reliable.
+
+If continuous curve animation becomes unnecessarily
+complicated, use two predefined hose geometries and
+a short visual transition.
+
+Do not implement:
+
+- Realistic hose physics.
+- Rope simulation.
+- Collision-based assembly.
+- Manual precision alignment.
+- Screw tightening.
+- Complex dragging.
+
+The user selects objects and destinations.
+The application handles accurate placement through
+automatic snapping.
+
+Create a simple translucent puddle and subtle animated
+droplets near the disconnected hose.
+
+==================================================
+8. APPLICATION WORKFLOW
+==================================================
+
+Implement a clear state machine for the following flow.
+
+STATE 0 — INITIAL ENVIRONMENT
+
+The user enters the bathroom.
+
+A small puddle is visible beside the washing machine.
+The machine displays a simulated E20 error.
+
+Show a subtle inspection marker.
+
+When the user selects or looks at the washing machine,
+display:
+
+"Washing machine detected"
+"Would you like assistance?"
+
+Options:
+
+- Start inspection
+- Private mode
+- Dismiss
+
+Allow dismissed inspection prompts to be reopened.
+
+STATE 1 — INSPECTION
+
+Ask for simulated permission to inspect the appliance.
+
+Show an active inspection indicator.
+
+Private mode visually dims or obscures unrelated
+surroundings while maintaining visibility of the
+washing machine and task objects.
+
+Do not request a real camera feed.
+
+Animate a scanning line across the washing machine
+for approximately 1.5 seconds.
+
+Include a Stop inspection control.
+
+STATE 2 — DIAGNOSIS
+
+Highlight the disconnected hose using an amber marker.
+
+Display:
+
+"Possible drainage issue"
+
+"The drain hose appears disconnected."
+"Cause not confirmed."
+
+Buttons:
+
+- Why?
+- Recheck
+- Fix myself
+- Professional help
+
+Why explains the simulated visual evidence.
+
+Recheck repeats the scanning animation.
+
+Avoid presenting the error code alone as proof of
+the diagnosis.
+
+STATE 3 — PREPARATION
+
+Display:
+
+"Step 1 of 3"
+"Prepare the equipment"
+
+Show the bucket as required equipment.
+
+Highlight the bucket near the sink.
+
+The user selects the bucket.
+
+After selection:
+
+- The bucket receives a cyan highlight.
+- A translucent green destination marker appears
+  near the washing machine.
+- A directional arrow indicates the intended location.
+
+The user selects the destination.
+
+Automatically animate the bucket from its original
+position to the target position.
+
+Do not require free dragging.
+
+Confirm successful placement with a green checkmark.
+
+Allow the user to continue.
+
+STATE 4 — RECONNECT THE HOSE
+
+Display:
+
+"Step 2 of 3"
+"Reconnect the highlighted hose"
+
+Highlight the loose hose end.
+
+The user selects the hose.
+
+Then:
+
+- Highlight the correct wall connection in green.
+- Display an arrow towards the destination.
+- Allow the user to select the destination.
+- Animate the hose into the connected configuration.
+- Display successful completion feedback.
+
+If an incorrect object is selected, provide gentle
+feedback and highlight the correct target again.
+
+No precision movement should be necessary.
+
+STATE 5 — VERIFICATION
+
+Display:
+
+"Step 3 of 3"
+"Verify the result"
+
+Provide a Start Test button.
+
+Run a simulated verification animation lasting
+approximately two seconds.
+
+- Stop simulated water droplets.
+- Fade the illustrative puddle.
+- Remove the simulated error.
+- Show a green result indicator.
+
+Ask:
+
+"Is the problem resolved?"
+
+Options:
+
+- Resolved
+- Still leaking
+
+STATE 6 — SUCCESS
+
+Display:
+
+"Problem resolved"
+"Guided repair completed"
+
+Show a short summary of completed actions.
+
+Provide:
+
+- Finish
+- Restart demonstration
+
+STATE 7 — PROFESSIONAL ASSISTANCE
+
+Accessible from the diagnosis and verification states.
+
+Display a simulated contact and generated message:
+
+"Hello, my washing machine is leaking and displays
+error E20. MechaLens identified a possible drainage
+issue. Could you help me inspect it?"
+
+Provide:
+
+- Review message
+- Edit
+- Send
+- Cancel
+
+Simulate editing through an XR-compatible interaction
+or predefined editable message options.
+
+Sending must only simulate a confirmation.
+Never contact a real person or external service.
+
+==================================================
+9. USER CONTROL AND ACCESSIBILITY
+==================================================
+
+During guided repair provide:
+
+- Back
+- Repeat
+- Pause
+- Resume
+- Help
+- Continue or Done where appropriate
+
+Implement actual behavior for each visible button.
+
+Pause must prevent task progression and preserve state.
+
+Repeat should repeat the current instruction and replay
+its visual guidance.
+
+Use optional browser speech synthesis to speak short
+instructions.
+
+Include mute/unmute.
+
+Provide a text fallback if speech is unavailable.
+
+Do not advance through repair stages without user
+confirmation.
+
+Correctly restore object positions and visual states
+when restarting or navigating backward.
+
+Avoid unnecessary confirmation dialogs.
+
+==================================================
+10. DEMONSTRATION AND PERFORMANCE
+==================================================
+
+The university requires a 30-second screen recording.
+
+Make the primary workflow achievable within approximately
+30 seconds by a user familiar with the application.
+
+Keep transitions short.
+
+Avoid lengthy loading screens, tutorials or mandatory
+voice narration.
+
+The intended recording sequence is:
+
+0–3 seconds:
+Observe the leaking washing machine.
+
+3–6 seconds:
+Start inspection and scan.
+
+6–9 seconds:
+Review diagnosis and choose Fix Myself.
+
+9–16 seconds:
+Select and automatically place the bucket.
+
+16–23 seconds:
+Select and reconnect the drain hose.
+
+23–27 seconds:
+Run verification.
+
+27–30 seconds:
+Show successful completion.
+
+Implement a reliable restart shortcut.
+
+Do not replace real interaction with a prerecorded
+animation or automatically progressing slideshow.
+
+Optimize for smooth browser performance.
+
+==================================================
+11. DEVELOPMENT STRUCTURE
+==================================================
+
+Keep the project understandable for university students.
+
+Use a small number of focused modules for:
+
+- Scene and environment.
+- Asset loading.
+- Spatial UI.
+- Interaction handling.
+- Repair workflow and state.
+- Hose and bucket animations.
+- Speech guidance.
+
+Avoid unnecessary abstractions and overengineering.
+
+Keep all important configuration values, positions,
+colors and animation durations easy to modify.
+
+Provide reasonable code comments.
+
+==================================================
+12. MANDATORY AI DISCLOSURE
+==================================================
+
+The university requires all AI-generated content and
+code to be clearly referenced.
+
+Mark every AI-generated source file using an appropriate
+header comment for its file format.
+
+Example:
+
+"MechaLens — HCI HA3, Group F.
+This file was generated with assistance from
+OpenAI Codex / ChatGPT."
+
+For partially AI-generated files, identify the relevant
+sections accurately.
+
+Do not label third-party libraries or downloaded assets
+as AI-generated.
+
+Create AI_USAGE.md documenting:
+
+- AI tools used.
+- AI-generated files and components.
+- AI assistance with interaction design.
+- AI-generated text.
+- Procedurally generated geometry.
+- Actual testing performed.
+- Areas requiring human verification.
+
+Create ASSET_CREDITS.md with original asset sources.
+

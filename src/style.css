@@ -1,0 +1,10 @@
+/* MechaLens — HCI HA3, Group F.
+   AI-generated (Claude, Anthropic, model claude-opus-5-5, 2026-12-20): minimal page styling. */
+html, body { margin: 0; height: 100%; background: #0b1830; overflow: hidden; }
+#help {
+  position: fixed; right: 12px; bottom: 12px;
+  font: 12px/1.4 system-ui, sans-serif; color: #cfe3f5;
+  background: rgba(11, 24, 48, 0.72); padding: 6px 14px; border-radius: 999px;
+  pointer-events: none; user-select: none; z-index: 5;
+}
+/* End of AI-generated code */

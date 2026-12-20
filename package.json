@@ -1,0 +1,17 @@
+{
+  "name": "mechalens",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "aframe": "^1.7.1"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}
